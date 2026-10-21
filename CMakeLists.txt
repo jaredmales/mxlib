@@ -482,9 +482,9 @@ endif()
 set(CMAKE_C_FLAGS "${MXLIB_CVERSION} ${MXLIB_OPTIMIZE} ${MXLIB_CFLAGS}")
 set(CMAKE_CXX_FLAGS "${MXLIB_CXXVERSION} ${MXLIB_OPTIMIZE} ${MXLIB_CXXFLAGS}")
 
-# Consumers need the language level and public definitions, but mxlib's
-# optimization and host-architecture policy must remain private to mxlib.
-set(MXLIB_PC_CFLAGS "${MXLIB_PC_CFLAGS} ${MXLIB_CXXVERSION} -D${MXLIB_DEFINES}")
+# Consumers must share architecture and ABI flags (including Eigen alignment)
+# with mxlib. Keep MXLIB_OPTIMIZE private so consumers choose their optimization.
+set(MXLIB_PC_CFLAGS "${MXLIB_PC_CFLAGS} ${MXLIB_CXXVERSION} ${MXLIB_CXXFLAGS} -D${MXLIB_DEFINES}")
 if(NOT MXLIB_INVALID_NUMBER_VALUE STREQUAL "")
     set(MXLIB_PC_CFLAGS
         "${MXLIB_PC_CFLAGS} -DMXLIB_INVALID_NUMBER_VALUE=${MXLIB_INVALID_NUMBER_VALUE}")
