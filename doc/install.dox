@@ -1,3 +1,8 @@
+/** \file install.dox
+ * \brief Build configuration and installed-consumer instructions for mxlib.
+ * \ingroup installation
+ */
+
 /** \addtogroup installation
   * @{
 
@@ -51,7 +56,7 @@ You will need to make sure to install the `dev` packages.
 
 -# You need a basic build system:
     -# You need a c compiler supporting C99.
-    -# You need a c++17 compatible c++ compiler.  c++20 is preferred and is the default.
+    -# You need a c++20 compatible c++ compiler.
     -# You need `cmake`  and `pkg-config`
 
 -# You need the `boost` c++ system library (this is probably obtainable from the linux distro package manager, fine to install with
@@ -131,18 +136,18 @@ cmake -DMXLIB_OPTION_NAME=val ..
 
 \subsection cmake_mxlib_options cmake Options for mxlib
 
-You may wish to change some of the settings or compile without some of the dependencies. To table below
+You may wish to change some of the settings or compile without some of the dependencies. The table below
 lists the `mxlib` specific options that can be passed to `cmake` .
 
 <table>
 <caption>cmake options for mxlib</caption>
 <tr><th>option               <th>type     <th>default                         <th>description
 <tr><td>MXLIB_CVERSION       <td>string   <td>--std=c99                       <td>mxlib c version
-<tr><td>MXLIB_CXXVERSION     <td>string   <td>--std=c++20                     <td>mxlib c++ version (minimum is c++17)
-<tr><td>MXLIB_CFLAGS         <td>string   <td>-march=native -mfma -DNDEBUG    <td>mxlib c compiler flags
-<tr><td>MXLIB_CXXFLAGS       <td>string   <td>-march=native -mfma -DNDEBUG    <td>mxlib c++ compiler flags
+<tr><td>MXLIB_CXXVERSION     <td>string   <td>--std=c++20                     <td>mxlib c++ version (minimum is c++20)
+<tr><td>MXLIB_CFLAGS         <td>string   <td>-march=native                  <td>mxlib c compiler flags
+<tr><td>MXLIB_CXXFLAGS       <td>string   <td>-march=native                  <td>mxlib c++ compiler flags, also exported to consumers
 <tr><td>MXLIB_OPTIMIZE       <td>string   <td>-O3 --fast-math                 <td>mxlib optimization settings
-<tr><td>MXLIB_DEFINES        <td>string   <td>-D_XOPEN_SOURCE=700             <td>mxlib compiler command line defines
+<tr><td>MXLIB_DEFINES        <td>string   <td>_XOPEN_SOURCE=700               <td>mxlib compiler command line defines
 <tr><td>MXLIB_INVALID_NUMBER_VALUE <td>string <td>empty (quiet NaN)            <td>finite invalid-pixel override exported to consumers
 <tr><td>MXLIB_USE_OPENMP     <td>bool     <td>ON                              <td>Whether or not to use OpenMP in `mxlib` and other libraries
 <tr><td>MXLIB_USE_CUDA       <td>bool     <td>ON                              <td>Whether or not to use CUDA library for mxlib
@@ -201,8 +206,19 @@ pkg_check_modules(MXLIB REQUIRED IMPORTED_TARGET mxlib)
 target_link_libraries(myProgram PRIVATE PkgConfig::MXLIB)
 \endcode
 
-For a direct compiler invocation, use `pkg-config --cflags --libs mxlib` so the same required definitions,
-include paths, and dependency libraries are applied.
+For a direct compiler invocation, use `pkg-config --cflags --libs mxlib` so the same required compiler flags,
+definitions, include paths, and dependency libraries are applied.
+
+The generated `mxlib.pc` exports `MXLIB_CXXFLAGS`, including architecture and Eigen configuration flags, because they
+can affect the allocation ABI of public classes. For example, compiling mxlib with `-march=native` and its consumer
+with different Eigen alignment defaults can cause an invalid free when the consumer destroys an object whose arrays
+were allocated by mxlib. Apply the exported flags to every translation unit that uses mxlib, including debug and
+coverage builds.
+
+`MXLIB_OPTIMIZE` remains private to the library so consumers can select their own optimization level. Put library-only
+optimization settings in `MXLIB_OPTIMIZE`. After changing `MXLIB_CXXFLAGS`, reconfigure, rebuild, and reinstall mxlib,
+then rebuild its consumers. When building for multiple CPU types, select an explicit architecture supported by all
+of them instead of the default `-march=native`.
 
 Once `mxlib` is built and installed, set the `$MXMAKEFILE` variable in your shell (and/or shell profile files):
 
@@ -225,7 +241,7 @@ make -f $MXMAKEFILE TARGET=myProgram install
 This installs the `myProgram` binary to `$PREFIX/bin`.
 
 For more complicated applications, you can create a local `Makefile` which specifies the `TARGET` and additional objects with
-`OTHER_OBJS`, and finally includes `MxApp.mk`. See `MxApp.mk` for additional options.
+`OTHER_OBJS`, and finally includes `MxApp-cmake.mk`. See `MxApp-cmake.mk` for additional options.
 
 
 @}
