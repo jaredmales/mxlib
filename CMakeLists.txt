@@ -689,7 +689,7 @@ if(${MXLIB_USE_FFT_FROM} STREQUAL "fftw")
     pkg_check_modules(FFTW3Q IMPORTED_TARGET fftw3q)
 
     if(FFTW3Q_FOUND)
-        add_compile_definitions("-DHAS_QUAD")
+        add_compile_definitions(HAS_QUAD)
         include_directories(${FFTW3Q_INCLUDE_DIRS})
         target_link_libraries(objlib PUBLIC PkgConfig::FFTW3Q)
         target_link_libraries(mxlib-shared PUBLIC PkgConfig::FFTW3Q)
