@@ -57,6 +57,8 @@ You will need to make sure to install the `dev` packages.
 -# You need a basic build system:
     -# You need a c compiler supporting C99.
     -# You need a c++20 compatible c++ compiler.
+    -# If using GCC older than version 13, or clang with the libstdc++ from one, you need the <a href="https://fmt.dev">{fmt}</a> library, since those versions
+       do not provide the standard `<format>` header (e.g. `sudo apt install libfmt-dev`).
     -# You need `cmake`  and `pkg-config`
 
 -# You need the `boost` c++ system library (this is probably obtainable from the linux distro package manager, fine to install with

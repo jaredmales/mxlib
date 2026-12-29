@@ -81,7 +81,7 @@ namespace ioutils
   *
   */
 template <typename typeT, unsigned width = 0, char pad = ' '>
-[[deprecated( "Use std::format instead" )]]
+[[deprecated( "Use mx::fmt::format instead" )]]
 std::string convertToString(
     const typeT &value, ///< [in] the value of type typeT to be converted
     int precision = 0   ///< [in] [optional] the precision (see

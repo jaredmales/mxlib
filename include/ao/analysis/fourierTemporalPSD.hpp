@@ -45,6 +45,7 @@
 #include <Eigen/Dense>
 
 #include "../../mxlib.hpp"
+#include "../../mxfmt.hpp"
 #include "../../math/constants.hpp"
 #include "../../math/floatUtils.hpp"
 #include "../../math/func/jinc.hpp"
@@ -1386,7 +1387,7 @@ error_t fourierTemporalPSD<realT, aosysT>::makePSDGrid(
                 continue;
             }
 
-            fname = std::format( "{}/psd_{}_{}.binv", psddir, m, n );
+            fname = fmt::format( "{}/psd_{}_{}.binv", psddir, m, n );
             //    psddir + '/' + "psd_" + ioutils::convert ToString( m ) + '_' + ioutils::convert ToString( n ) +
             //    ".binv";
 
@@ -1498,13 +1499,13 @@ int fourierTemporalPSD<realT, aosysT>::analyzePSDGrid( const std::string &subDir
     {
         for( size_t s = 0; s < mags.size(); ++s )
         {
-            std::string psdOutDir = std::format( "{}/outputPSDS_{}_si", dir, mags[s] );
+            std::string psdOutDir = fmt::format( "{}/outputPSDS_{}_si", dir, mags[s] );
             // dir + "/" + "outputPSDs_" + ioutils::convert ToString( mags[s] ) + "_si";
             mkdir( psdOutDir.c_str(), S_IRWXU | S_IRWXG | S_IROTH | S_IXOTH );
 
             if( doLP )
             {
-                std::string psdOutDir = std::format( "{}/outputPSDS_{}_lp", dir, mags[s] );
+                std::string psdOutDir = fmt::format( "{}/outputPSDS_{}_lp", dir, mags[s] );
                 // dir + "/" + "outputPSDs_" + ioutils::convert ToString( mags[s] ) + "_lp";
                 mkdir( psdOutDir.c_str(), S_IRWXU | S_IRWXG | S_IROTH | S_IXOTH );
             }
@@ -1632,7 +1633,7 @@ int fourierTemporalPSD<realT, aosysT>::analyzePSDGrid( const std::string &subDir
 
                 if( writeXfer )
                 {
-                    std::string tfOutFile = std::format( "{}/outputTF_{}_si", dir, mags[s] );
+                    std::string tfOutFile = fmt::format( "{}/outputTF_{}_si", dir, mags[s] );
                     // dir + "/" + "outputTF_" + ioutils::convert ToString( mags[s] ) + "_si/";
                     ioutils::createDirectories( tfOutFile );
                 }
@@ -1641,7 +1642,7 @@ int fourierTemporalPSD<realT, aosysT>::analyzePSDGrid( const std::string &subDir
                 {
                     if( writeXfer )
                     {
-                        std::string tfOutFile = std::format( "{}/outputTF_{}_lp", dir, mags[s] );
+                        std::string tfOutFile = fmt::format( "{}/outputTF_{}_lp", dir, mags[s] );
                         // dir + "/" + "outputTF_" + ioutils::convert ToString( mags[s] ) + "_lp/";
                         ioutils::createDirectories( tfOutFile );
                     }
@@ -1906,15 +1907,15 @@ std::cerr << __FILE__ << " " << __LINE__ << "\n";
 
                         if( writeXfer )
                         {
-                            std::string tfOutFile = std::format( "{}/outputTF_{}_si", dir, mags[s] );
+                            std::string tfOutFile = fmt::format( "{}/outputTF_{}_si", dir, mags[s] );
                             //    dir + "/" + "outputTF_" + ioutils::convert ToString( mags[s] ) + "_si/";
 
-                            std::string etfOutFile = std::format( "{}/etf_{}_{}.binv", tfOutFile, m, n );
+                            std::string etfOutFile = fmt::format( "{}/etf_{}_{}.binv", tfOutFile, m, n );
                             // tfOutFile + "etf_" + ioutils::convert ToString( m ) + '_' +
                             //                          ioutils::convert ToString( n ) + ".binv";
                             ioutils::writeBinVector( etfOutFile, ETFxn );
 
-                            std::string ntfOutFile = std::format( "{}/ntf_{}_{}.binv", tfOutFile, m, n );
+                            std::string ntfOutFile = fmt::format( "{}/ntf_{}_{}.binv", tfOutFile, m, n );
                             // tfOutFile + "ntf_" + ioutils::convert ToString( m ) + '_' +
                             //                          ioutils::convert ToString( n ) + ".binv";
                             ioutils::writeBinVector( ntfOutFile, NTFxn );
@@ -1961,15 +1962,15 @@ std::cerr << __FILE__ << " " << __LINE__ << "\n";
 
                             if( writeXfer )
                             {
-                                std::string tfOutFile = std::format( "{}/outputTF_{}_lp", dir, mags[s] );
+                                std::string tfOutFile = fmt::format( "{}/outputTF_{}_lp", dir, mags[s] );
                                 // dir + "/" + "outputTF_" + ioutils::convert ToString( mags[s] ) + "_lp/";
 
-                                std::string etfOutFile = std::format( "{}/etf_{}_{}.binv", tfOutFile, m, n );
+                                std::string etfOutFile = fmt::format( "{}/etf_{}_{}.binv", tfOutFile, m, n );
                                 // tfOutFile + "etf_" + ioutils::convert ToString( m ) + '_' +
                                 //         ioutils::convert ToString( n ) + ".binv";
                                 ioutils::writeBinVector( etfOutFile, ETFxn );
 
-                                std::string ntfOutFile = std::format( "{}/ntf_{}_{}.binv", tfOutFile, m, n );
+                                std::string ntfOutFile = fmt::format( "{}/ntf_{}_{}.binv", tfOutFile, m, n );
                                 // tfOutFile + "ntf_" + ioutils::convert ToString( m ) + '_' +
                                 //                        ioutils::convert ToString( n ) + ".binv";
                                 ioutils::writeBinVector( ntfOutFile, NTFxn );
@@ -2002,7 +2003,7 @@ std::cerr << __FILE__ << " " << __LINE__ << "\n";
                     if( writePSDs )
                     {
                         std::string psdOutFile =
-                            std::format( "{}/outputPSDs_{}_si/psd_{}_{}.binv", dir, mags[s], m, n );
+                            fmt::format( "{}/outputPSDs_{}_si/psd_{}_{}.binv", dir, mags[s], m, n );
 
                         //   dir + "/" + "outputPSDs_" + ioutils::convert ToString( mags[s] ) + "_si/";
                         // psdOutFile +=
@@ -2043,7 +2044,7 @@ std::cerr << __FILE__ << " " << __LINE__ << "\n";
 
                         if( i == 0 ) // Write freq on the first one
                         {
-                            psdOutFile = std::format( "{}/outputPSDs_{}_si/freq.binv", dir, mags[s] );
+                            psdOutFile = fmt::format( "{}/outputPSDs_{}_si/freq.binv", dir, mags[s] );
                             //    dir + "/" + "outputPSDs_" + ioutils::convert ToString( mags[s] ) + "_si/freq.binv";
                             // ioutils::writeBinVector( psdOutFile, tfreqHF );
                         }
@@ -2051,7 +2052,7 @@ std::cerr << __FILE__ << " " << __LINE__ << "\n";
                         if( doLP )
                         {
                             std::string psdOutFile =
-                                std::format( "{}/outputPSDs_{}_lp/psd_{}_{}.binv", dir, mags[s], m, n );
+                                fmt::format( "{}/outputPSDs_{}_lp/psd_{}_{}.binv", dir, mags[s], m, n );
 
                             // psdOutFile = dir + "/" + "outputPSDs_" + ioutils::convert ToString( mags[s] ) + "_lp/";
                             // psdOutFile +=
@@ -2090,7 +2091,7 @@ std::cerr << __FILE__ << " " << __LINE__ << "\n";
 
                             if( i == 0 )
                             {
-                                psdOutFile = std::format( "{}/outputPSDs_{}_lp/freq.binv", dir, mags[s] );
+                                psdOutFile = fmt::format( "{}/outputPSDs_{}_lp/freq.binv", dir, mags[s] );
                                 // psdOutFile =
                                 //     dir + "/" + "outputPSDs_" + ioutils::convert ToString( mags[s] ) +
                                 //     "_lp/freq.binv";
@@ -2112,11 +2113,11 @@ std::cerr << __FILE__ << " " << __LINE__ << "\n";
         Eigen::Array<realT, -1, -1> cim;
 
         fits::fitsFile<realT> ff;
-        std::string fn = std::format( "{}/gainmap_{}_si.fits", dir, mags[s] );
+        std::string fn = fmt::format( "{}/gainmap_{}_si.fits", dir, mags[s] );
         // dir + "/gainmap_" + ioutils::convert ToString( mags[s] ) + "_si.fits";
         ff.write( fn, gains );
 
-        fn = std::format( "{}/varmap_{}_si.fits", dir, mags[s] );
+        fn = fmt::format( "{}/varmap_{}_si.fits", dir, mags[s] );
         // dir + "/varmap_" + ioutils::convert ToString( mags[s] ) + "_si.fits";
         ff.write( fn, vars );
 
@@ -2126,28 +2127,28 @@ std::cerr << __FILE__ << " " << __LINE__ << "\n";
         S_si.push_back( strehl );
         cim /= strehl;
 
-        fn = std::format( "{}/contrast_{}_si.fits", dir, mags[s] );
+        fn = fmt::format( "{}/contrast_{}_si.fits", dir, mags[s] );
         // dir + "/contrast_" + ioutils::convert ToString( mags[s] ) + "_si.fits";
         ff.write( fn, cim );
 
         if( lifetimeTrials > 0 )
         {
-            fn = std::format( "{}/speckleLifetimes_{}_si.fits", dir, mags[s] );
+            fn = fmt::format( "{}/speckleLifetimes_{}_si.fits", dir, mags[s] );
             // dir + "/speckleLifetimes_" + ioutils::convert ToString( mags[s] ) + "_si.fits";
             ff.write( fn, speckleLifetimes );
         }
 
         if( doLP )
         {
-            fn = std::format( "{}/gainmap_{}_lp.fits", dir, mags[s] );
+            fn = fmt::format( "{}/gainmap_{}_lp.fits", dir, mags[s] );
             // dir + "/gainmap_" + ioutils::convert ToString( mags[s] ) + "_lp.fits";
             ff.write( fn, gains_lp );
 
-            fn = std::format( "{}/lpcmap_{}_lp.fits", dir, mags[s] );
+            fn = fmt::format( "{}/lpcmap_{}_lp.fits", dir, mags[s] );
             // dir + "/lpcmap_" + ioutils::convert ToString( mags[s] ) + "_lp.fits";
             ff.write( fn, lpC );
 
-            fn = std::format( "{}/varmap_{}_lp.fits", dir, mags[s] );
+            fn = fmt::format( "{}/varmap_{}_lp.fits", dir, mags[s] );
             // dir + "/varmap_" + ioutils::convert ToString( mags[s] ) + "_lp.fits";
             ff.write( fn, vars_lp );
 
@@ -2159,13 +2160,13 @@ std::cerr << __FILE__ << " " << __LINE__ << "\n";
             S_lp.push_back( Slp );
             cim /= Slp;
 
-            fn = std::format( "{}/contrast_{}_lp.fits", dir, mags[s] );
+            fn = fmt::format( "{}/contrast_{}_lp.fits", dir, mags[s] );
             // dir + "/contrast_" + ioutils::convert ToString( mags[s] ) + "_lp.fits";
             ff.write( fn, cim );
 
             if( lifetimeTrials > 0 )
             {
-                fn = std::format( "{}/speckleLifetimes_{}_lp.fits", dir, mags[s] );
+                fn = fmt::format( "{}/speckleLifetimes_{}_lp.fits", dir, mags[s] );
                 // dir + "/speckleLifetimes_" + ioutils::convert ToString( mags[s] ) + "_lp.fits";
                 ff.write( fn, speckleLifetimes_lp );
             }
@@ -2414,34 +2415,34 @@ int fourierTemporalPSD<realT, aosysT>::intensityPSD(
 
             if( inside )
             {
-                tfInFile = std::format( "{}/outputTF_{}_si", dir, mags[s] );
+                tfInFile = fmt::format( "{}/outputTF_{}_si", dir, mags[s] );
                 // dir + "/" + "outputTF_" + ioutils::convert ToString( mags[s] ) + "_si/";
 
-                etfInFile = std::format( "{}/etf_{}_{}.binv", tfInFile, m, n );
+                etfInFile = fmt::format( "{}/etf_{}_{}.binv", tfInFile, m, n );
                 // tfInFile + "etf_" + ioutils::convert ToString( m ) + '_' + ioutils::convert ToString( n ) + ".binv";
                 ioutils::readBinVector( tPSDc, etfInFile );
                 sigproc::augment1SidedPSD( psd2sidedc, tPSDc, !( tfreq[0] == 0 ), 1 ); // Convert to FFT storage order
                 for( size_t j = 0; j < psd2sidedc.size(); ++j )
                     ETFsi[i][j] = psd2sidedc[j];
 
-                ntfInFile = std::format( "{}/ntf_{}_{}.binv", tfInFile, m, n );
+                ntfInFile = fmt::format( "{}/ntf_{}_{}.binv", tfInFile, m, n );
                 // tfInFile + "ntf_" + ioutils::convert ToString( m ) + '_' + ioutils::convert ToString( n ) + ".binv";
                 ioutils::readBinVector( tPSDc, ntfInFile );
                 sigproc::augment1SidedPSD( psd2sidedc, tPSDc, !( tfreq[0] == 0 ), 1 ); // Convert to FFT storage order
                 for( size_t j = 0; j < psd2sidedc.size(); ++j )
                     NTFsi[i][j] = psd2sidedc[j];
 
-                tfInFile = std::format( "{}/outputTF_{}_lp", dir, mags[s] );
+                tfInFile = fmt::format( "{}/outputTF_{}_lp", dir, mags[s] );
                 // dir + "/" + "outputTF_" + ioutils::convert ToString( mags[s] ) + "_lp/";
 
-                etfInFile = std::format( "{}/etf_{}_{}.binv", tfInFile, m, n );
+                etfInFile = fmt::format( "{}/etf_{}_{}.binv", tfInFile, m, n );
                 // tfInFile + "etf_" + ioutils::convert ToString( m ) + '_' + ioutils::convert ToString( n ) + ".binv";
                 ioutils::readBinVector( tPSDc, etfInFile );
                 sigproc::augment1SidedPSD( psd2sidedc, tPSDc, !( tfreq[0] == 0 ), 1 ); // Convert to FFT storage order
                 for( size_t j = 0; j < psd2sidedc.size(); ++j )
                     ETFlp[i][j] = psd2sidedc[j];
 
-                ntfInFile = std::format( "{}/ntf_{}_{}.binv", tfInFile, m, n );
+                ntfInFile = fmt::format( "{}/ntf_{}_{}.binv", tfInFile, m, n );
                 // tfInFile + "ntf_" + ioutils::convert ToString( m ) + '_' + ioutils::convert ToString( n ) + ".binv";
                 ioutils::readBinVector( tPSDc, ntfInFile );
                 sigproc::augment1SidedPSD( psd2sidedc, tPSDc, !( tfreq[0] == 0 ), 1 ); // Convert to FFT storage order
@@ -2865,21 +2866,21 @@ int fourierTemporalPSD<realT, aosysT>::intensityPSD(
         /*********************************************************************/
         // 4.0)  Write the results to disk
         /*********************************************************************/
-        fn = std::format( "{}/speckleLifetimes_{}_si.fits", dir, mags[s] );
+        fn = fmt::format( "{}/speckleLifetimes_{}_si.fits", dir, mags[s] );
         // dir + "/speckleLifetimes_" + ioutils::convert ToString( mags[s] ) + "_si.fits";
         ff.write( fn, taus );
 
-        fn = std::format( "{}/speckleLifetimes_{}_lp.fits", dir, mags[s] );
+        fn = fmt::format( "{}/speckleLifetimes_{}_lp.fits", dir, mags[s] );
         // dir + "/speckleLifetimes_" + ioutils::convert ToString( mags[s] ) + "_lp.fits";
         ff.write( fn, tauslp );
 
         if( writePSDs )
         {
-            fn = std::format( "{}/specklePSDs_{}_si.fits", dir, mags[s] );
+            fn = fmt::format( "{}/specklePSDs_{}_si.fits", dir, mags[s] );
             // dir + "/specklePSDs_" + ioutils::convert ToString( mags[s] ) + "_si.fits";
             ff.write( fn, imc );
 
-            fn = std::format( "{}/speckleLifetimes_{}_lp.fits", dir, mags[s] );
+            fn = fmt::format( "{}/speckleLifetimes_{}_lp.fits", dir, mags[s] );
             // dir + "/specklePSDs_" + ioutils::convert ToString( mags[s] ) + "_lp.fits";
             ff.write( fn, imclp );
         }
@@ -2901,7 +2902,7 @@ template <typename realT, typename aosysT>
 int fourierTemporalPSD<realT, aosysT>::getGridPSD( std::vector<realT> &psd, const std::string &dir, int m, int n )
 {
     std::string fn;
-    fn = std::format( "{}/psds/psd_{}_{}.binv", dir, m, n );
+    fn = fmt::format( "{}/psds/psd_{}_{}.binv", dir, m, n );
     // dir + "/psds/psd_" + ioutils::convert ToString( m ) + '_' + ioutils::convert ToString( n ) + ".binv";
     return ioutils::readBinVector( psd, fn );
 }

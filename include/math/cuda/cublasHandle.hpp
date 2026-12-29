@@ -29,13 +29,13 @@
 
 #ifdef MXLIB_CUDA
 
-#include <format>
 #include <iostream>
 #include <string>
 
 #include <cuda_runtime.h>
 #include <cublas_v2.h>
 
+#include "../../mxfmt.hpp"
 #include "../../error/exception.hpp"
 
 namespace mx
@@ -76,7 +76,7 @@ struct cublasHandle
 
             if( cbec != CUBLAS_STATUS_SUCCESS )
             {
-                std::string msg = std::format( "cublasHandle::cublasHandle error from create: [{}] {}\n",
+                std::string msg = fmt::format( "cublasHandle::cublasHandle error from create: [{}] {}\n",
                                                cublasGetStatusName( cbec ),
                                                cublasGetStatusString( cbec ) );
 
@@ -91,7 +91,7 @@ struct cublasHandle
         cublasStatus_t cbec = destroy();
         if( cbec != CUBLAS_STATUS_SUCCESS )
         {
-            std::cerr << std::format( "cublasHandle::~cublasHandle error from destroy: [{}] {}\n",
+            std::cerr << fmt::format( "cublasHandle::~cublasHandle error from destroy: [{}] {}\n",
                                       cublasGetStatusName( cbec ),
                                       cublasGetStatusString( cbec ) );
         }

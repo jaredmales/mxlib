@@ -25,7 +25,7 @@
 //***********************************************************************//
 
 #include "error/error.hpp"
-#include <format>
+#include "mxfmt.hpp"
 
 namespace mx
 {
@@ -46,14 +46,14 @@ std::string mxlib_error_message<verbose::v>( const error_t &code,
                                              const std::string &expl,
                                              [[maybe_unused]] const std::source_location &loc )
 {
-    return std::format( "{}: {}.", errorName( code ), expl );
+    return fmt::format( "{}: {}.", errorName( code ), expl );
 }
 
 template <>
 std::string
 mxlib_error_message<verbose::vv>( const error_t &code, const std::string &expl, const std::source_location &loc )
 {
-    return std::format( "{} ({}): {}. [{} {}]",
+    return fmt::format( "{} ({}): {}. [{} {}]",
                         errorMessage( code ),
                         errorName( code ),
                         expl,
@@ -65,7 +65,7 @@ template <>
 std::string
 mxlib_error_message<verbose::vvv>( const error_t &code, const std::string &expl, const std::source_location &loc )
 {
-    return std::format( "An error has occurred in mxlib:\n"
+    return fmt::format( "An error has occurred in mxlib:\n"
                         "        error: {} ({})\n"
                         "  explanation: {}\n"
                         "      in file: {}\n"
@@ -94,13 +94,13 @@ std::string mxlib_error_message<verbose::v>( const error_t &code, [[maybe_unused
 template <>
 std::string mxlib_error_message<verbose::vv>( const error_t &code, const std::source_location &loc )
 {
-    return std::format( "{} ({}). [{} {}]", errorMessage( code ), errorName( code ), loc.file_name(), loc.line() );
+    return fmt::format( "{} ({}). [{} {}]", errorMessage( code ), errorName( code ), loc.file_name(), loc.line() );
 }
 
 template <>
 std::string mxlib_error_message<verbose::vvv>( const error_t &code, const std::source_location &loc )
 {
-    return std::format( "An error has occurred in mxlib:\n"
+    return fmt::format( "An error has occurred in mxlib:\n"
                         "        error: {} ({})\n"
                         "      in file: {}\n"
                         "      at line: {}\n"
@@ -152,7 +152,7 @@ std::string error_message<verbose::vv>( const error_t &code, const std::string &
 template <>
 std::string error_message<verbose::vvv>( const error_t &code, const std::string &expl, const std::source_location &loc )
 {
-    return std::format( "An error has occurred:\n"
+    return fmt::format( "An error has occurred:\n"
                         "        error: {} ({})\n"
                         "  explanation: {}\n"
                         "      in file: {}\n"
@@ -188,7 +188,7 @@ std::string error_message<verbose::vv>( const error_t &code, const std::source_l
 template <>
 std::string error_message<verbose::vvv>( const error_t &code, const std::source_location &loc )
 {
-    return std::format( "An error has occurred:\n"
+    return fmt::format( "An error has occurred:\n"
                         "    error: {} ({})\n"
                         "  in file: {}\n"
                         "  at line: {}\n"

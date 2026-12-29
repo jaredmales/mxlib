@@ -11,9 +11,9 @@
 #include <algorithm>
 #include <cmath>
 #include <cstdlib>
-#include <format>
 #include <limits>
 
+#include "../mxfmt.hpp"
 #include "../math/floatUtils.hpp"
 #include "../math/gslInterpolator.hpp"
 #include "../math/vectorUtils.hpp"
@@ -287,7 +287,7 @@ struct azBoxKernel
         if( w / 2 > m_maxWidth )
         {
             return internal::mxlib_error_report<verboseT>( error_t::sizeerr,
-                                                           std::format( "Width half-width bigger than maxWidth. "
+                                                           fmt::format( "Width half-width bigger than maxWidth. "
                                                                         "This is a bug. Details: "
                                                                         "|{}|{}|{}|{}|{}|{}|{}|{}|{}|{}|{}|",
                                                                         kernW,
@@ -306,7 +306,7 @@ struct azBoxKernel
         if( h / 2 > m_maxWidth )
         {
             return internal::mxlib_error_report<verboseT>( error_t::sizeerr,
-                                                           std::format( "Height half-width bigger than maxWidth. "
+                                                           fmt::format( "Height half-width bigger than maxWidth. "
                                                                         "This is a bug. Details: "
                                                                         "|{}|{}|{}|{}|{}|{}|{}|{}|{}|{}|{}|",
                                                                         kernW,
@@ -373,7 +373,7 @@ struct azBoxKernel
         {
             kernel.resize( 0, 0 );
             return internal::mxlib_error_report<verboseT>( error_t::invalidconfig,
-                                                           std::format( "kernel sum 0 at {},{}", x, y ) );
+                                                           fmt::format( "kernel sum 0 at {},{}", x, y ) );
         }
         kernel /= ksum;
 
@@ -430,7 +430,7 @@ struct precalcKernel
                 {
                     throw mx::exception<verboseT>(
                         result,
-                        std::format( "failed to pre-calculate kernel at row {}, column {}", rr, cc ) );
+                        fmt::format( "failed to pre-calculate kernel at row {}, column {}", rr, cc ) );
                 }
                 ++n;
             }
