@@ -27,9 +27,8 @@
 #ifndef ioutils_fits_fitsHeaderCard_hpp
 #define ioutils_fits_fitsHeaderCard_hpp
 
-#include <format>
-
 #include "../../mxlib.hpp"
+#include "../../mxfmt.hpp"
 
 #include "../../meta/tagT.hpp"
 #include "fitsUtils.hpp"

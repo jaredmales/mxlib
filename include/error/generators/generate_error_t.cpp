@@ -9,8 +9,9 @@
 #include <iostream>
 #include <vector>
 #include <string>
-#include <format>
 #include <algorithm>
+
+#include "../../mxfmt.hpp"
 
 #include <errno_info.hpp>
 #include <fits_status_info.hpp>
@@ -174,7 +175,7 @@ int main()
     for( size_t n = 0; n < error_ts.size(); ++n )
     {
         std::string symbol = error_ts[n] + ',';
-        fout << std::format( "    {:{}} ///< {}\n", symbol, maxlen + 1, error_t_msgs[n] );
+        fout << mx::fmt::format( "    {:{}} ///< {}\n", symbol, maxlen + 1, error_t_msgs[n] );
     }
 
     for( size_t n = 0; n < errnos.size(); ++n )
@@ -183,7 +184,7 @@ int main()
         error_t_msgs.push_back( errno_msgs[n] );
 
         std::string symbol = errnos[n] + ',';
-        fout << std::format( "    {:{}} ///< {} ({})\n", symbol, maxlen + 1, errno_msgs[n], ERRNOs[n] );
+        fout << mx::fmt::format( "    {:{}} ///< {} ({})\n", symbol, maxlen + 1, errno_msgs[n], ERRNOs[n] );
     }
 
     for( size_t n = 0; n < fits_codes.size() ; ++n )
@@ -191,7 +192,7 @@ int main()
         error_ts.push_back( fits_codes[n] );
         error_t_msgs.push_back( fits_msgs[n] );
         std::string symbol = fits_codes[n] + ',';
-        fout << std::format( "    {:{}} ///< {}\n", symbol, maxlen + 1, fits_msgs[n] );
+        fout << mx::fmt::format( "    {:{}} ///< {}\n", symbol, maxlen + 1, fits_msgs[n] );
     }
 
     #ifdef MXLIB_CUDA
@@ -200,10 +201,10 @@ int main()
         error_ts.push_back( cuda_codes[n] );
         error_t_msgs.push_back( cuda_msgs[n] );
         std::string symbol = cuda_codes[n] + ',';
-        fout << std::format( "    {:{}} ///< {}\n", symbol, maxlen + 1, cuda_msgs[n] );
+        fout << mx::fmt::format( "    {:{}} ///< {}\n", symbol, maxlen + 1, cuda_msgs[n] );
     }
     #endif
-    fout << std::format( "    {:{}} ///< {}\n", "__sentinel", maxlen + 1, "do not use" );
+    fout << mx::fmt::format( "    {:{}} ///< {}\n", "__sentinel", maxlen + 1, "do not use" );
 
 
     fout << "}; //enum class error_t" << "\n" << '\n';

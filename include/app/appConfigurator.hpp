@@ -30,9 +30,9 @@
 
 #include <list>
 #include <fstream>
-#include <format>
 
 #include "../mxlib.hpp"
+#include "../mxfmt.hpp"
 
 #include "clOptions.hpp"
 #include "iniFile.hpp"
@@ -402,7 +402,7 @@ int appConfigurator::get( typeT &v,
     {
         if( configLog )
         {
-            configLog( name, meta::typeDescription<typeT>::code(), std::format( "{}", v ), "default" );
+            configLog( name, meta::typeDescription<typeT>::code(), fmt::format( "{}", v ), "default" );
         }
 
         return 0;
@@ -575,7 +575,7 @@ int appConfigurator::get( typeT &v, const std::string &name, std::unordered_map<
     {
         if( configLog )
         {
-            configLog( name, meta::typeDescription<typeT>::code(), std::format( "{}", v ), "default" );
+            configLog( name, meta::typeDescription<typeT>::code(), fmt::format( "{}", v ), "default" );
         }
 
         return 0;

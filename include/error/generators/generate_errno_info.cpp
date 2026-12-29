@@ -9,8 +9,9 @@
 #include <iostream>
 #include <vector>
 #include <string>
-#include <format>
 #include <algorithm>
+
+#include "../../mxfmt.hpp"
 
 int main()
 {

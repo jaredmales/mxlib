@@ -29,10 +29,10 @@
 #include <cctype>
 #include <cstring>
 #include <fstream>
-#include <format>
 #include <string>
 
 #include "../mxlib.hpp"
+#include "../mxfmt.hpp"
 
 #include "stringUtils.hpp"
 
@@ -136,7 +136,7 @@ error_t readcol( const char *sin, int sz, int &colno, arrT &array, arrTs &...arr
 
             if( errc != mx::error_t::noerror )
             {
-                return internal::mxlib_error_report<verboseT>( errc, std::format( "processing column {}", colno ) );
+                return internal::mxlib_error_report<verboseT>( errc, fmt::format( "processing column {}", colno ) );
             }
 
             return mx::error_t::noerror;
@@ -164,7 +164,7 @@ error_t readcol( const char *sin, int sz, int &colno, arrT &array, arrTs &...arr
 
         if( errc != mx::error_t::noerror )
         {
-            return internal::mxlib_error_report<verboseT>( errc, std::format( "processing column {}", colno ) );
+            return internal::mxlib_error_report<verboseT>( errc, fmt::format( "processing column {}", colno ) );
         }
 
         sin += ( str.size() + 1 ) * sizeof( char );
@@ -174,13 +174,13 @@ error_t readcol( const char *sin, int sz, int &colno, arrT &array, arrTs &...arr
     {
         // We always catch this one
         return internal::mxlib_error_report<verboseT>( error_t::std_invalid_argument,
-                                                       std::format( "processing column {}: {}", colno, e.what() ) );
+                                                       fmt::format( "processing column {}: {}", colno, e.what() ) );
     }
     catch( const std::out_of_range &e )
     {
         // We always catch this one
         return internal::mxlib_error_report<verboseT>( error_t::std_out_of_range,
-                                                       std::format( "processing column {}: {}", colno, e.what() ) );
+                                                       fmt::format( "processing column {}: {}", colno, e.what() ) );
     }
     catch( const std::bad_alloc &e )
     {
@@ -188,10 +188,10 @@ error_t readcol( const char *sin, int sz, int &colno, arrT &array, arrTs &...arr
         // clang-format off
         #if defined( MXLIB_CATCH_ALL_EXCEPTIONS )
             return internal::mxlib_error_report<verboseT>( error_t::std_bad_alloc,
-                                                std::format( "processing column {}: {}", colno, e.what() ) );
+                                                fmt::format( "processing column {}: {}", colno, e.what() ) );
         #else
             std::throw_with_nested(mx::exception<verboseT>(error_t::std_bad_alloc,
-                                                std::format( "processing column {}: {}", colno, e.what() ) ));
+                                                fmt::format( "processing column {}: {}", colno, e.what() ) ));
         #endif
         // clang-format on
     }
@@ -200,11 +200,11 @@ error_t readcol( const char *sin, int sz, int &colno, arrT &array, arrTs &...arr
         // clang-format off
         #if defined( MXLIB_CATCH_ALL_EXCEPTIONS ) || defined( MXLIB_CATCH_NONALLOC_EXCEPTIONS )
             return internal::mxlib_error_report<verboseT>( error_t::std_exception,
-                                                std::format( "processing column {}: {}", colno, e.what() ) );
+                                                fmt::format( "processing column {}: {}", colno, e.what() ) );
 
         #else
             std::throw_with_nested(mx::exception<verboseT>(error_t::std_exception,
-                                                std::format( "processing column {}: {}", colno, e.what() ) ));
+                                                fmt::format( "processing column {}: {}", colno, e.what() ) ));
 
         #endif
         // clang-format on
@@ -214,11 +214,11 @@ error_t readcol( const char *sin, int sz, int &colno, arrT &array, arrTs &...arr
         // clang-format off
         #if defined( MXLIB_CATCH_ALL_EXCEPTIONS ) || defined( MXLIB_CATCH_NONALLOC_EXCEPTIONS )
             return internal::mxlib_error_report<verboseT>( error_t::exception,
-                                                std::format( "processing column {}", colno) );
+                                                fmt::format( "processing column {}", colno) );
 
         #else
             std::throw_with_nested(mx::exception<verboseT>(error_t::exception,
-                                                std::format( "processing column {}", colno) ));
+                                                fmt::format( "processing column {}", colno) ));
 
         #endif
     }
@@ -302,12 +302,12 @@ error_t readColumns( const std::string &fname, ///< [in] is the file name to rea
             // clang-format off
             #if defined( MXLIB_CATCH_ALL_EXCEPTIONS )
                 return internal::mxlib_error_report<verboseT>( error_t::std_bad_alloc,
-                                                               std::format( "Reading from {} at line {}: {}.",
+                                                               fmt::format( "Reading from {} at line {}: {}.",
                                                                fname, lineno, e.what() ) );
 ;
             #else
                 std::throw_with_nested( mx::exception<verboseT>( error_t::std_bad_alloc,
-                                                               std::format( "Reading from {} at line {}: {}.",
+                                                               fmt::format( "Reading from {} at line {}: {}.",
                                                                fname, lineno, e.what() ) ) );
             #endif
             // clang-format on
@@ -319,13 +319,13 @@ error_t readColumns( const std::string &fname, ///< [in] is the file name to rea
             #if defined( MXLIB_CATCH_ALL_EXCEPTIONS ) || defined(MXLIB_CATCH_NONALLOC_EXCEPTIONS)
 
                 return internal::mxlib_error_report<verboseT>( error_t::std_exception,
-                                                               std::format( "Reading from {} at line {}: {}.",
+                                                               fmt::format( "Reading from {} at line {}: {}.",
                                                                              fname,
                                                                              lineno,
                                                                              e.what() ) );
             #else
                 std::throw_with_nested(mx::exception<verboseT>( error_t::std_exception,
-                                                                std::format( "Reading from {} at line {}: {}.",
+                                                                fmt::format( "Reading from {} at line {}: {}.",
                                                                              fname, lineno, e.what() ) ) );
             #endif
             // clang-format on
@@ -337,12 +337,12 @@ error_t readColumns( const std::string &fname, ///< [in] is the file name to rea
             #if defined( MXLIB_CATCH_ALL_EXCEPTIONS ) || defined(MXLIB_CATCH_NONALLOC_EXCEPTIONS)
 
                 return internal::mxlib_error_report<verboseT>( error_t::exception,
-                                                               std::format( "Reading from {} at line {}",
+                                                               fmt::format( "Reading from {} at line {}",
                                                                              fname,
                                                                              lineno ) );
             #else
                 std::throw_with_nested(mx::exception<verboseT>( error_t::exception,
-                                                                std::format( "Reading from {} at line {}",
+                                                                fmt::format( "Reading from {} at line {}",
                                                                              fname, lineno) ) );
             #endif
             // clang-format on
@@ -388,7 +388,7 @@ error_t readColumns( const std::string &fname, ///< [in] is the file name to rea
         {
             return internal::mxlib_error_report<verboseT>(
                 errc,
-                std::format( "Reading from {} at line {} column {}", fname, lineno + 1, colno + 1 ) );
+                fmt::format( "Reading from {} at line {} column {}", fname, lineno + 1, colno + 1 ) );
         }
     }
 

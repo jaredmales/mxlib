@@ -8,6 +8,7 @@
 
 using namespace Catch::Matchers;
 
+#include "../../../../include/mxfmt.hpp"
 #include "../../../../include/ioutils/fits/fitsFile.hpp"
 using namespace mx::fits;
 
@@ -85,10 +86,10 @@ class fitsFile_test : public fitsFile<dataT>
         }
 
         fitsHeader fh;
-        fh.append( std::format( "FLOAT{}", n ), static_cast<float>( 1.1 ), "testing 1.1" );
-        fh.append( std::format( "INT{}", n ), static_cast<int>( 2 ), "testing 1.1" );
+        fh.append( fmt::format( "FLOAT{}", n ), static_cast<float>( 1.1 ), "testing 1.1" );
+        fh.append( fmt::format( "INT{}", n ), static_cast<int>( 2 ), "testing 1.1" );
 
-        return this->write( std::format( "{}{}.fits", fname, n ), im, fh );
+        return this->write( fmt::format( "{}{}.fits", fname, n ), im, fh );
     }
 };
 
@@ -1012,7 +1013,7 @@ TEST_CASE( "Cube writing and reading", "[ioutils::fits::fitsFile]" )
         std::vector<mx::fits::fitsHeader<mx::verbose::d>> headers( flist.size() );
         for( size_t index = 0; index < headers.size(); ++index )
         {
-            headers[index].append( std::format( "FLOAT{}", index + 1 ) );
+            headers[index].append( fmt::format( "FLOAT{}", index + 1 ) );
         }
 
         REQUIRE( ff.read( imc, headers, flist ) == mx::error_t::noerror );
@@ -1022,14 +1023,14 @@ TEST_CASE( "Cube writing and reading", "[ioutils::fits::fitsFile]" )
         REQUIRE( imc.planes() == 5 );
         for( size_t index = 0; index < headers.size(); ++index )
         {
-            REQUIRE_THAT( headers[index][std::format( "FLOAT{}", index + 1 )].Float(), WithinAbs( 1.1, 1e-5 ) );
+            REQUIRE_THAT( headers[index][fmt::format( "FLOAT{}", index + 1 )].Float(), WithinAbs( 1.1, 1e-5 ) );
         }
 
         std::vector<float> rawImages( 1024 * 1024 * flist.size() );
         std::vector<mx::fits::fitsHeader<mx::verbose::d>> rawHeaders( flist.size() );
         for( size_t index = 0; index < rawHeaders.size(); ++index )
         {
-            rawHeaders[index].append( std::format( "INT{}", index + 1 ) );
+            rawHeaders[index].append( fmt::format( "INT{}", index + 1 ) );
         }
 
         REQUIRE( ff.read( rawImages.data(), rawHeaders, flist ) == mx::error_t::noerror );
@@ -1038,7 +1039,7 @@ TEST_CASE( "Cube writing and reading", "[ioutils::fits::fitsFile]" )
         REQUIRE( rawImages[1024 * 1024] == 0.0F );
         for( size_t index = 0; index < rawHeaders.size(); ++index )
         {
-            REQUIRE( rawHeaders[index][std::format( "INT{}", index + 1 )].Int() == 2 );
+            REQUIRE( rawHeaders[index][fmt::format( "INT{}", index + 1 )].Int() == 2 );
         }
     }
 }
