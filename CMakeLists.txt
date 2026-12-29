@@ -267,6 +267,13 @@ if(MXLIB_USE_CUDA)
     endif()
 endif()
 
+# libfmt (header-only): GCC provides <format> starting with version 13, see include/mxfmt.hpp
+if(CMAKE_CXX_COMPILER_ID STREQUAL "GNU" AND CMAKE_CXX_COMPILER_VERSION VERSION_LESS 13)
+    pkg_check_modules(FMT REQUIRED fmt)
+    include_directories(${FMT_INCLUDE_DIRS})
+    set(MXLIB_PC_CFLAGS "${MXLIB_PC_CFLAGS} ${FMT_CFLAGS}")
+endif()
+
 
 #########################################
 # header files
@@ -460,7 +467,7 @@ SET_TARGET_PROPERTIES(mxlib-shared PROPERTIES OUTPUT_NAME mxlib CLEAN_DIRECT_OUT
 SET_TARGET_PROPERTIES(mxlib-static PROPERTIES OUTPUT_NAME mxlib CLEAN_DIRECT_OUTPUT 1)
 
 install (DIRECTORY include/ DESTINATION include/mx FILES_MATCHING PATTERN "CMakeLists.txt" EXCLUDE PATTERN "*.hpp" PATTERN "*.h" PATTERN "*.inc" PATTERN "generators" EXCLUDE PATTERN "error_t.hpp" EXCLUDE PATTERN "mxlib_uncomp_version.h" EXCLUDE)
-install (FILES include/mxlib.hpp include/mxError.hpp include/mxException.hpp DESTINATION include/mx)
+install (FILES include/mxlib.hpp include/mxError.hpp include/mxException.hpp include/mxfmt.hpp DESTINATION include/mx)
 install (FILES ${MXLIB_GENERATED_ERROR_DIR}/error_t.hpp DESTINATION include/mx/error)
 
 install (FILES ${MXLIB_UNCOMP_VERSION_HEADER} DESTINATION include/mx)
