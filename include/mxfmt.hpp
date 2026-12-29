@@ -59,6 +59,7 @@ namespace fmt
 {
 
 using ::fmt::format;
+using ::fmt::format_error;
 using ::fmt::format_to;
 using ::fmt::format_to_n;
 using ::fmt::formatted_size;
@@ -82,6 +83,7 @@ namespace fmt
 {
 
 using std::format;
+using std::format_error;
 using std::format_to;
 using std::format_to_n;
 using std::formatted_size;
